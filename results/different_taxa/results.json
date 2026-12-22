@@ -1,0 +1,609 @@
+{
+  "schema_version": "1.0",
+  "analysis": "pairwise",
+  "title": "reference versus fewer_taxa",
+  "software": {
+    "name": "PhyloCompare",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-22T00:00:00Z",
+  "configuration": {
+    "mode": "unrooted",
+    "metric": "rf",
+    "taxa": "intersection",
+    "outgroup": [],
+    "assume_rooted": false,
+    "missing_lengths": "unavailable",
+    "length_scaling": "none",
+    "formats": [
+      "html",
+      "markdown",
+      "json"
+    ],
+    "linkage": "average",
+    "cluster_threshold": 0.5,
+    "dpi": 150
+  },
+  "metric_label": "RF distance",
+  "inputs": [
+    {
+      "name": "reference",
+      "file": "reference.nwk",
+      "path": "data/example_trees/reference.nwk",
+      "sha256": "abf234e0973c091f40803230e9c8303751517caf2bcd09b55ca64fc55f96a556",
+      "format": "newick",
+      "compression": null,
+      "n_taxa": 12,
+      "taxa": [
+        "Taxon_A",
+        "Taxon_B",
+        "Taxon_C",
+        "Taxon_D",
+        "Taxon_E",
+        "Taxon_F",
+        "Taxon_G",
+        "Taxon_H",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_K",
+        "Taxon_L"
+      ],
+      "has_all_branch_lengths": true,
+      "declared_rooting": "unspecified",
+      "newick": "(((Taxon_A:0.11,Taxon_B:0.125)98:0.05,Taxon_C:0.18)91:0.075,((Taxon_D:0.14,Taxon_E:0.105)88:0.06,(Taxon_F:0.17,Taxon_G:0.155)95:0.045)72:0.03,((Taxon_H:0.21,Taxon_I:0.19)99:0.085,(Taxon_J:0.23,(Taxon_K:0.12,Taxon_L:0.135)100:0.095)83:0.04)90:0.065);",
+      "issues": [
+        {
+          "severity": "info",
+          "code": "rooting_unspecified",
+          "message": "the file does not state whether the tree is rooted (the top node has 3 children)"
+        }
+      ]
+    },
+    {
+      "name": "fewer_taxa",
+      "file": "fewer_taxa.nwk",
+      "path": "data/example_trees/fewer_taxa.nwk",
+      "sha256": "360031b35db58e4e1156a2bfc4c06d7a135815f6b1cf3df0d5b3a355629f4a62",
+      "format": "newick",
+      "compression": null,
+      "n_taxa": 9,
+      "taxa": [
+        "Taxon_A",
+        "Taxon_B",
+        "Taxon_C",
+        "Taxon_D",
+        "Taxon_E",
+        "Taxon_F",
+        "Taxon_H",
+        "Taxon_K",
+        "Taxon_X"
+      ],
+      "has_all_branch_lengths": true,
+      "declared_rooting": "unspecified",
+      "newick": "(((Taxon_A:0.11,Taxon_B:0.125)98:0.05,Taxon_C:0.18)91:0.075,((Taxon_D:0.14,Taxon_E:0.105)88:0.06,Taxon_F:0.2)72:0.03,(Taxon_H:0.21,(Taxon_K:0.12,Taxon_X:0.135)80:0.095)90:0.065);",
+      "issues": [
+        {
+          "severity": "info",
+          "code": "rooting_unspecified",
+          "message": "the file does not state whether the tree is rooted (the top node has 3 children)"
+        }
+      ]
+    }
+  ],
+  "methodology": [
+    "Unrooted mode: each branch divides the taxa into two sets, a bipartition or split. Splits with at least two taxa on both sides are non-trivial. A fully resolved unrooted tree has n-3 of them. The position of the root in the file is ignored, and the two branches at a bifurcating top node count as one.",
+    "The Robinson-Foulds (RF) distance is the number of non-trivial groups found in exactly one of the two trees, RF = |S(A) \\ S(B)| + |S(B) \\ S(A)| (Robinson & Foulds 1981).",
+    "The normalized RF distance is RF / 2(n-3), the largest value two fully resolved trees can have. A second value, RF / (|S(A)| + |S(B)|), is relative to the groups the trees actually contain. Both agree for fully resolved trees.",
+    "The weighted RF distance is the sum over all splits, terminal branches included, of the absolute difference in branch length; a split absent from a tree has length 0 there (Robinson & Foulds 1979). The branch score distance is the square root of the sum of squared differences (Kuhner & Felsenstein 1994).",
+    "Weighted distances are not computed if any branch length is missing.",
+    "Two groups conflict if they cannot occur in one tree. A group that is absent from the other tree without conflicting with it is only unresolved there.",
+    "Trees were pruned to their shared taxa. Nodes left with one child were removed and their branch lengths added, which preserves path lengths between the kept taxa."
+  ],
+  "limitations": [
+    "RF counts differing groups without grading them. Moving a single taxon to a distant place can change many groups and even reach the maximum distance.",
+    "RF takes few distinct values and saturates quickly, so two pairs with equal RF can differ in very different ways. Smith (2020) discusses alternatives, which are not implemented here.",
+    "RF ignores branch support. A weakly supported group counts as much as a strongly supported one.",
+    "Branch-length-aware distances are meaningful only if both trees use the same units. This cannot be verified from the files.",
+    "A small distance shows that two trees are similar. It does not show that either is correct. Trees from the same data can share the same systematic error.",
+    "Rooted results are only as good as the root. The program does not infer or test roots.",
+    "No statistical test of topologies is performed. Whether data reject a topology has to be tested with the alignment, for example by a likelihood-based topology test."
+  ],
+  "references": [
+    "Colless DH (1982). Review of 'Phylogenetics: the theory and practice of phylogenetic systematics'. Systematic Zoology 31(1):100-104. doi:10.2307/2413420",
+    "Kuhner MK, Felsenstein J (1994). A simulation comparison of phylogeny algorithms under equal and unequal evolutionary rates. Molecular Biology and Evolution 11(3):459-468. doi:10.1093/oxfordjournals.molbev.a040126",
+    "Robinson DF, Foulds LR (1979). Comparison of weighted labelled trees. In: Horadam AF, Wallis WD (eds) Combinatorial Mathematics VI. Lecture Notes in Mathematics 748. Springer. doi:10.1007/BFb0102690",
+    "Robinson DF, Foulds LR (1981). Comparison of phylogenetic trees. Mathematical Biosciences 53(1-2):131-147. doi:10.1016/0025-5564(81)90043-2",
+    "Sackin MJ (1972). 'Good' and 'bad' phenograms. Systematic Biology 21(2):225-226. doi:10.1093/sysbio/21.2.225",
+    "Smith MR (2020). Information theoretic generalized Robinson-Foulds metrics for comparing phylogenetic trees. Bioinformatics 36(20):5007-5013. doi:10.1093/bioinformatics/btaa614"
+  ],
+  "figures": [
+    {
+      "key": "side_by_side",
+      "title": "Side-by-side comparison",
+      "caption": "Phylograms drawn to one common branch-length scale. Thick coloured branches mark splits found in one tree only. Lines in the middle join identical taxa; darker lines mark taxa in different rows. Branches of B were rotated to match A, which does not alter its topology.",
+      "png": "figures/side_by_side.png",
+      "svg": "figures/side_by_side.svg"
+    },
+    {
+      "key": "shared_unique_groups",
+      "title": "Shared and unique bipartitions",
+      "caption": "Each row is one non-trivial bipartition; filled dots are its members (the smaller side of the split, all open dots forming the other side). Row names are the IDs used in the tables. 'conflict' means that the group contradicts the other tree; 'unresolved in other' means that the other tree has a polytomy there and does not contradict it.",
+      "png": "figures/shared_unique_groups.png",
+      "svg": "figures/shared_unique_groups.svg"
+    },
+    {
+      "key": "tree_A",
+      "title": "Tree A: reference",
+      "caption": "Phylogram: horizontal distance is proportional to branch length, in the units of the input file. The comparison is unrooted. The tree is drawn from the node next to Taxon_A for display only, which does not imply a root. Numbers at nodes are the support labels of the input.",
+      "png": "figures/tree_A.png",
+      "svg": "figures/tree_A.svg"
+    },
+    {
+      "key": "tree_B",
+      "title": "Tree B: fewer_taxa",
+      "caption": "Phylogram: horizontal distance is proportional to branch length, in the units of the input file. The comparison is unrooted. The tree is drawn from the node next to Taxon_A for display only, which does not imply a root. Numbers at nodes are the support labels of the input.",
+      "png": "figures/tree_B.png",
+      "svg": "figures/tree_B.svg"
+    },
+    {
+      "key": "branch_lengths",
+      "title": "Branch lengths",
+      "caption": "Left: empirical cumulative distribution of all branch lengths. Right: branches that induce the same split in both trees. Only these correspond to each other; lengths are comparable only if both trees use the same units.",
+      "png": "figures/branch_lengths.png",
+      "svg": "figures/branch_lengths.svg"
+    },
+    {
+      "key": "tree_statistics",
+      "title": "Tree statistics",
+      "caption": "Descriptive statistics of the analysed trees. Resolution is the number of non-trivial splits divided by n-3, so 1 means fully resolved. Root-to-tip distance appears only if all trees are rooted.",
+      "png": "figures/tree_statistics.png",
+      "svg": "figures/tree_statistics.svg"
+    }
+  ],
+  "reproducibility": {
+    "command": "phylocompare compare --tree1 data/example_trees/reference.nwk --tree2 data/example_trees/fewer_taxa.nwk --taxa intersection --output results/different_taxa --dpi 150",
+    "environment": {
+      "phylocompare": "1.0.0",
+      "python": "3.12.3",
+      "platform": "Linux x86_64",
+      "dependencies": {
+        "biopython": "1.89",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "jinja2": "3.1.6",
+        "typer": "0.29.5",
+        "pyyaml": "6.0.5"
+      }
+    }
+  },
+  "headline": 0.0,
+  "taxa": {
+    "policy": "intersection",
+    "identical_taxon_sets": false,
+    "n_shared": 8,
+    "shared": [
+      "Taxon_A",
+      "Taxon_B",
+      "Taxon_C",
+      "Taxon_D",
+      "Taxon_E",
+      "Taxon_F",
+      "Taxon_H",
+      "Taxon_K"
+    ],
+    "not_shared_by_all": {
+      "reference": [
+        "Taxon_G",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_L"
+      ],
+      "fewer_taxa": [
+        "Taxon_X"
+      ]
+    },
+    "removed_before_comparison": {
+      "reference": [
+        "Taxon_G",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_L"
+      ],
+      "fewer_taxa": [
+        "Taxon_X"
+      ]
+    },
+    "possible_label_variants": []
+  },
+  "rooting": [
+    {
+      "tree": "reference",
+      "declared": "unspecified",
+      "evidence": "no rooting statement in the input",
+      "top_node_children": 3,
+      "analysed_as": "unrooted",
+      "basis": "root position ignored",
+      "outgroup": [],
+      "warnings": []
+    },
+    {
+      "tree": "fewer_taxa",
+      "declared": "unspecified",
+      "evidence": "no rooting statement in the input",
+      "top_node_children": 3,
+      "analysed_as": "unrooted",
+      "basis": "root position ignored",
+      "outgroup": [],
+      "warnings": []
+    }
+  ],
+  "tree_statistics": [
+    {
+      "name": "reference",
+      "n_taxa": 8,
+      "n_terminal_nodes": 8,
+      "n_internal_nodes": 6,
+      "n_branches": 13,
+      "n_polytomies": 0,
+      "resolution": 1.0,
+      "root_dependent_valid": false,
+      "max_depth_edges": 3,
+      "max_root_to_tip": 0.36,
+      "mean_root_to_tip": 0.26125,
+      "total_length": 1.705,
+      "mean_branch_length": 0.13115384615384615,
+      "median_branch_length": 0.11,
+      "min_branch_length": 0.03,
+      "max_branch_length": 0.295,
+      "n_missing_lengths": 0,
+      "n_zero_lengths": 0,
+      "n_negative_lengths": 0,
+      "sackin_index": null,
+      "colless_index": null,
+      "colless_normalized": null,
+      "cherries": null
+    },
+    {
+      "name": "fewer_taxa",
+      "n_taxa": 8,
+      "n_terminal_nodes": 8,
+      "n_internal_nodes": 6,
+      "n_branches": 13,
+      "n_polytomies": 0,
+      "resolution": 1.0,
+      "root_dependent_valid": false,
+      "max_depth_edges": 3,
+      "max_root_to_tip": 0.28,
+      "mean_root_to_tip": 0.24375000000000002,
+      "total_length": 1.565,
+      "mean_branch_length": 0.12038461538461538,
+      "median_branch_length": 0.11,
+      "min_branch_length": 0.03,
+      "max_branch_length": 0.215,
+      "n_missing_lengths": 0,
+      "n_zero_lengths": 0,
+      "n_negative_lengths": 0,
+      "sackin_index": null,
+      "colless_index": null,
+      "colless_normalized": null,
+      "cherries": null
+    }
+  ],
+  "analysed_trees": [
+    {
+      "name": "reference",
+      "newick": "(((Taxon_A:0.11,Taxon_B:0.125)98:0.05,Taxon_C:0.18)91:0.075,((Taxon_D:0.14,Taxon_E:0.105)88:0.06,Taxon_F:0.21500000000000002)72:0.03,(Taxon_H:0.295,Taxon_K:0.255)90:0.065);",
+      "changes": [
+        "pruned 4 taxa: Taxon_G, Taxon_I, Taxon_J, Taxon_L"
+      ]
+    },
+    {
+      "name": "fewer_taxa",
+      "newick": "(((Taxon_A:0.11,Taxon_B:0.125)98:0.05,Taxon_C:0.18)91:0.075,((Taxon_D:0.14,Taxon_E:0.105)88:0.06,Taxon_F:0.2)72:0.03,(Taxon_H:0.21,Taxon_K:0.215)90:0.065);",
+      "changes": [
+        "pruned 1 taxa: Taxon_X"
+      ]
+    }
+  ],
+  "distances": {
+    "robinson_foulds": {
+      "mode": "unrooted",
+      "n_taxa": 8,
+      "rf": 0,
+      "shared": 5,
+      "unique_a": 0,
+      "unique_b": 0,
+      "splits_a": 5,
+      "splits_b": 5,
+      "max_rf": 10,
+      "normalized": 0.0,
+      "normalized_by_splits": 0.0,
+      "fully_resolved_a": true,
+      "fully_resolved_b": true,
+      "similarity": 1.0
+    },
+    "unrooted_robinson_foulds": null,
+    "weighted": {
+      "available": true,
+      "reason": null,
+      "weighted_rf": 0.14,
+      "relative_weighted_rf": 0.04281345565749236,
+      "branch_score": 0.09513148795220225,
+      "total_length_a": 1.705,
+      "total_length_b": 1.565,
+      "missing_policy": "unavailable",
+      "scaling": "none",
+      "notes": []
+    }
+  },
+  "bipartitions": {
+    "kind": "bipartition",
+    "counts": {
+      "shared": 5,
+      "unique_to_A": 0,
+      "unique_to_B": 0,
+      "conflicting_A": 0,
+      "conflicting_B": 0,
+      "compatible_but_absent_A": 0,
+      "compatible_but_absent_B": 0
+    },
+    "records": [
+      {
+        "id": "S1",
+        "group": "Taxon_A, Taxon_B | Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "members": [
+          "Taxon_A",
+          "Taxon_B"
+        ],
+        "size": 2,
+        "status": "shared",
+        "missing_from": null,
+        "relation": "present_in_both",
+        "support_a": 98.0,
+        "support_b": 98.0,
+        "length_a": 0.05,
+        "length_b": 0.05,
+        "conflicts_with": []
+      },
+      {
+        "id": "S2",
+        "group": "Taxon_D, Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_F, Taxon_H, Taxon_K",
+        "members": [
+          "Taxon_D",
+          "Taxon_E"
+        ],
+        "size": 2,
+        "status": "shared",
+        "missing_from": null,
+        "relation": "present_in_both",
+        "support_a": 88.0,
+        "support_b": 88.0,
+        "length_a": 0.06,
+        "length_b": 0.06,
+        "conflicts_with": []
+      },
+      {
+        "id": "S3",
+        "group": "Taxon_H, Taxon_K | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F",
+        "members": [
+          "Taxon_H",
+          "Taxon_K"
+        ],
+        "size": 2,
+        "status": "shared",
+        "missing_from": null,
+        "relation": "present_in_both",
+        "support_a": 90.0,
+        "support_b": 90.0,
+        "length_a": 0.065,
+        "length_b": 0.065,
+        "conflicts_with": []
+      },
+      {
+        "id": "S4",
+        "group": "Taxon_A, Taxon_B, Taxon_C | Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "members": [
+          "Taxon_A",
+          "Taxon_B",
+          "Taxon_C"
+        ],
+        "size": 3,
+        "status": "shared",
+        "missing_from": null,
+        "relation": "present_in_both",
+        "support_a": 91.0,
+        "support_b": 91.0,
+        "length_a": 0.075,
+        "length_b": 0.075,
+        "conflicts_with": []
+      },
+      {
+        "id": "S5",
+        "group": "Taxon_D, Taxon_E, Taxon_F | Taxon_A, Taxon_B, Taxon_C, Taxon_H, Taxon_K",
+        "members": [
+          "Taxon_D",
+          "Taxon_E",
+          "Taxon_F"
+        ],
+        "size": 3,
+        "status": "shared",
+        "missing_from": null,
+        "relation": "present_in_both",
+        "support_a": 72.0,
+        "support_b": 72.0,
+        "length_a": 0.03,
+        "length_b": 0.03,
+        "conflicts_with": []
+      }
+    ]
+  },
+  "clades": null,
+  "branches": {
+    "pairs": [
+      {
+        "group": "Taxon_B | Taxon_A, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": true,
+        "length_a": 0.125,
+        "length_b": 0.125,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_C | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": true,
+        "length_a": 0.18,
+        "length_b": 0.18,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_D | Taxon_A, Taxon_B, Taxon_C, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": true,
+        "length_a": 0.14,
+        "length_b": 0.14,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": true,
+        "length_a": 0.105,
+        "length_b": 0.105,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_F | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_H, Taxon_K",
+        "terminal": true,
+        "length_a": 0.21500000000000002,
+        "length_b": 0.2,
+        "difference": 0.015000000000000013,
+        "absolute_difference": 0.015000000000000013,
+        "relative_difference": 0.07228915662650608
+      },
+      {
+        "group": "Taxon_H | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_K",
+        "terminal": true,
+        "length_a": 0.295,
+        "length_b": 0.21,
+        "difference": 0.08499999999999999,
+        "absolute_difference": 0.08499999999999999,
+        "relative_difference": 0.3366336633663366
+      },
+      {
+        "group": "Taxon_K | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_H",
+        "terminal": true,
+        "length_a": 0.255,
+        "length_b": 0.215,
+        "difference": 0.04000000000000001,
+        "absolute_difference": 0.04000000000000001,
+        "relative_difference": 0.17021276595744686
+      },
+      {
+        "group": "Taxon_D, Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": false,
+        "length_a": 0.06,
+        "length_b": 0.06,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_H, Taxon_K | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F",
+        "terminal": false,
+        "length_a": 0.065,
+        "length_b": 0.065,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_D, Taxon_E, Taxon_F | Taxon_A, Taxon_B, Taxon_C, Taxon_H, Taxon_K",
+        "terminal": false,
+        "length_a": 0.03,
+        "length_b": 0.03,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_A, Taxon_B, Taxon_C | Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": false,
+        "length_a": 0.075,
+        "length_b": 0.075,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_A, Taxon_B | Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": false,
+        "length_a": 0.05,
+        "length_b": 0.05,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      },
+      {
+        "group": "Taxon_A | Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",
+        "terminal": true,
+        "length_a": 0.11,
+        "length_b": 0.11,
+        "difference": 0.0,
+        "absolute_difference": 0.0,
+        "relative_difference": 0.0
+      }
+    ],
+    "n_measured": 13,
+    "mean_difference": 0.01076923076923077,
+    "mean_absolute_difference": 0.01076923076923077,
+    "median_absolute_difference": 0.0,
+    "max_absolute_difference": 0.08499999999999999,
+    "total_length_ratio": 1.0894568690095847,
+    "pearson_r": 0.9732714824221571,
+    "spearman_rho": 0.9945054945054945,
+    "lengths_a": [
+      0.03,
+      0.05,
+      0.06,
+      0.065,
+      0.075,
+      0.105,
+      0.11,
+      0.125,
+      0.14,
+      0.18,
+      0.21500000000000002,
+      0.255,
+      0.295
+    ],
+    "lengths_b": [
+      0.03,
+      0.05,
+      0.06,
+      0.065,
+      0.075,
+      0.105,
+      0.11,
+      0.125,
+      0.14,
+      0.18,
+      0.2,
+      0.21,
+      0.215
+    ],
+    "warnings": []
+  },
+  "interpretation": [
+    "The two trees have the same unrooted topology on 8 taxa: every non-trivial bipartition occurs in both (RF = 0).",
+    "The weighted RF distance is 0.14 (4.3% of the summed length of both trees) and the branch score distance is 0.0951315.",
+    "The trees agree in topology but not in branch lengths.",
+    "The taxon sets differ. 5 tips were pruned and all results refer to the 8 shared taxa only."
+  ]
+}

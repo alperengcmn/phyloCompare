@@ -1,0 +1,23 @@
+group,size,n_trees,frequency
+"Taxon_D, Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",2,4,0.8
+"Taxon_H, Taxon_I | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_J, Taxon_K, Taxon_L",2,4,0.8
+"Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J",2,4,0.8
+"Taxon_D, Taxon_E, Taxon_F, Taxon_G | Taxon_A, Taxon_B, Taxon_C, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",4,4,0.8
+"Taxon_F, Taxon_G | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",2,3,0.6
+"Taxon_A, Taxon_B, Taxon_C | Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",3,3,0.6
+"Taxon_J, Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I",3,3,0.6
+"Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G",5,3,0.6
+"Taxon_A, Taxon_B | Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",2,2,0.4
+"Taxon_A, Taxon_C | Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",2,1,0.2
+"Taxon_A, Taxon_H | Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_I, Taxon_J, Taxon_K, Taxon_L",2,1,0.2
+"Taxon_B, Taxon_K | Taxon_A, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_L",2,1,0.2
+"Taxon_C, Taxon_G | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",2,1,0.2
+"Taxon_C, Taxon_J | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_K, Taxon_L",2,1,0.2
+"Taxon_D, Taxon_J | Taxon_A, Taxon_B, Taxon_C, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_K, Taxon_L",2,1,0.2
+"Taxon_I, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_J, Taxon_K",2,1,0.2
+"Taxon_A, Taxon_E, Taxon_H | Taxon_B, Taxon_C, Taxon_D, Taxon_F, Taxon_G, Taxon_I, Taxon_J, Taxon_K, Taxon_L",3,1,0.2
+"Taxon_F, Taxon_I, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_G, Taxon_H, Taxon_J, Taxon_K",3,1,0.2
+"Taxon_A, Taxon_B, Taxon_C, Taxon_J | Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_K, Taxon_L",4,1,0.2
+"Taxon_B, Taxon_D, Taxon_J, Taxon_K | Taxon_A, Taxon_C, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_L",4,1,0.2
+"Taxon_H, Taxon_I, Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_J",4,1,0.2
+"Taxon_C, Taxon_F, Taxon_G, Taxon_I, Taxon_L | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_H, Taxon_J, Taxon_K",5,1,0.2

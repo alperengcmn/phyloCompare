@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use PhyloCompare, please cite it together with the papers that define the metrics you report."
+title: "PhyloCompare: phylogenetic tree comparison and topology analysis"
+type: software
+version: 1.0.0
+date-released: 2026-12-22
+license: MIT
+authors:
+  - family-names: "Göçmen"
+    given-names: "Alperen"
+    affiliation: "Uşak Üniversitesi, Department of Molecular Biology and Genetics"
+# Add after publication:
+# repository-code: "https://github.com/<YOUR-GITHUB-USERNAME>/PhyloCompare"
+# doi: "<DOI issued by an archive such as Zenodo>"

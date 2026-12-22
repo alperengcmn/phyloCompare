@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phyloxml xmlns="http://www.phyloxml.org">
+  <phylogeny rooted="true">
+    <name>Synthetic example, not derived from biological data</name>
+    <clade>
+      <clade branch_length="0.1">
+        <confidence type="bootstrap">90</confidence>
+        <clade branch_length="0.2"><name>Taxon_A</name></clade>
+        <clade branch_length="0.2"><name>Taxon_B</name></clade>
+      </clade>
+      <clade branch_length="0.1">
+        <confidence type="bootstrap">75</confidence>
+        <clade branch_length="0.2"><name>Taxon_C</name></clade>
+        <clade branch_length="0.2"><name>Taxon_D</name></clade>
+      </clade>
+    </clade>
+  </phylogeny>
+</phyloxml>

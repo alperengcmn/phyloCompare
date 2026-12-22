@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.vscode/
+.idea/
+
+# Only the documented example results are versioned.
+/results/*
+!/results/pairwise/
+!/results/rooted/
+!/results/different_taxa/
+!/results/batch/

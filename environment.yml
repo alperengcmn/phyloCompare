@@ -1,0 +1,15 @@
+name: phylocompare
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - biopython>=1.83
+  - jinja2>=3.1
+  - matplotlib-base>=3.10
+  - numpy>=1.26
+  - pandas>=2.2
+  - pyyaml>=6.0
+  - scipy>=1.12
+  - typer>=0.20
+  - pip

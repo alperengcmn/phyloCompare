@@ -1,0 +1,6 @@
+name,n_taxa,n_terminal_nodes,n_internal_nodes,n_branches,n_polytomies,resolution,root_dependent_valid,max_depth_edges,max_root_to_tip,mean_root_to_tip,total_length,mean_branch_length,median_branch_length,min_branch_length,max_branch_length,n_missing_lengths,n_zero_lengths,n_negative_lengths,sackin_index,colless_index,colless_normalized,cherries
+reference,12,12,10,21,0,1.0,False,4,0.36,0.2775,2.415000000000001,0.11500000000000005,0.11,0.03,0.23,0,0,0,,,,
+one_split_changed,12,12,10,21,0,1.0,False,4,0.355,0.27191666666666664,2.3800000000000003,0.11333333333333336,0.115,0.02,0.22,0,0,0,,,,
+taxon_moved,12,12,10,21,0,1.0,False,3,0.365,0.2626666666666667,2.3680000000000003,0.11276190476190477,0.11,0.025,0.24,0,0,0,,,,
+partly_unresolved,12,12,8,19,2,0.7777777777777778,False,4,0.363,0.27016666666666667,2.412,0.12694736842105261,0.118,0.031,0.225,0,0,0,,,,
+distant_topology,12,12,10,21,0,1.0,False,4,0.247,0.21158333333333332,2.2909999999999995,0.10909523809523806,0.155,0.012,0.21,0,0,0,,,,

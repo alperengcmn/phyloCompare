@@ -1,0 +1,953 @@
+{
+  "schema_version": "1.0",
+  "analysis": "multiple",
+  "title": "Comparison of 5 trees",
+  "software": {
+    "name": "PhyloCompare",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-22T00:00:00Z",
+  "configuration": {
+    "mode": "unrooted",
+    "metric": "rf",
+    "taxa": "strict",
+    "outgroup": [],
+    "assume_rooted": false,
+    "missing_lengths": "unavailable",
+    "length_scaling": "none",
+    "formats": [
+      "html",
+      "markdown",
+      "json"
+    ],
+    "linkage": "average",
+    "cluster_threshold": 0.5,
+    "dpi": 150
+  },
+  "metric_label": "RF distance",
+  "inputs": [
+    {
+      "name": "reference",
+      "file": "reference.nwk",
+      "path": "data/example_trees/reference.nwk",
+      "sha256": "abf234e0973c091f40803230e9c8303751517caf2bcd09b55ca64fc55f96a556",
+      "format": "newick",
+      "compression": null,
+      "n_taxa": 12,
+      "taxa": [
+        "Taxon_A",
+        "Taxon_B",
+        "Taxon_C",
+        "Taxon_D",
+        "Taxon_E",
+        "Taxon_F",
+        "Taxon_G",
+        "Taxon_H",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_K",
+        "Taxon_L"
+      ],
+      "has_all_branch_lengths": true,
+      "declared_rooting": "unspecified",
+      "newick": "(((Taxon_A:0.11,Taxon_B:0.125)98:0.05,Taxon_C:0.18)91:0.075,((Taxon_D:0.14,Taxon_E:0.105)88:0.06,(Taxon_F:0.17,Taxon_G:0.155)95:0.045)72:0.03,((Taxon_H:0.21,Taxon_I:0.19)99:0.085,(Taxon_J:0.23,(Taxon_K:0.12,Taxon_L:0.135)100:0.095)83:0.04)90:0.065);",
+      "issues": [
+        {
+          "severity": "info",
+          "code": "rooting_unspecified",
+          "message": "the file does not state whether the tree is rooted (the top node has 3 children)"
+        }
+      ]
+    },
+    {
+      "name": "one_split_changed",
+      "file": "one_split_changed.nwk",
+      "path": "data/example_trees/one_split_changed.nwk",
+      "sha256": "64449518e25b0494376b65ecd97f72c38a80760ded38eddc72b9c148970dec61",
+      "format": "newick",
+      "compression": null,
+      "n_taxa": 12,
+      "taxa": [
+        "Taxon_A",
+        "Taxon_B",
+        "Taxon_C",
+        "Taxon_D",
+        "Taxon_E",
+        "Taxon_F",
+        "Taxon_G",
+        "Taxon_H",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_K",
+        "Taxon_L"
+      ],
+      "has_all_branch_lengths": true,
+      "declared_rooting": "unspecified",
+      "newick": "(((Taxon_A:0.115,Taxon_C:0.15)54:0.02,Taxon_B:0.135)89:0.08,((Taxon_D:0.15,Taxon_E:0.1)85:0.055,(Taxon_F:0.165,Taxon_G:0.16)96:0.05)70:0.028,((Taxon_H:0.205,Taxon_I:0.2)99:0.09,(Taxon_J:0.22,(Taxon_K:0.125,Taxon_L:0.13)100:0.1)80:0.042)92:0.06);",
+      "issues": [
+        {
+          "severity": "info",
+          "code": "rooting_unspecified",
+          "message": "the file does not state whether the tree is rooted (the top node has 3 children)"
+        }
+      ]
+    },
+    {
+      "name": "taxon_moved",
+      "file": "taxon_moved.nwk",
+      "path": "data/example_trees/taxon_moved.nwk",
+      "sha256": "93801f32b3fb0727c939a0e3c734f201a5fc0d4d9e402cb425d4bc074f2d48f6",
+      "format": "newick",
+      "compression": null,
+      "n_taxa": 12,
+      "taxa": [
+        "Taxon_A",
+        "Taxon_B",
+        "Taxon_C",
+        "Taxon_D",
+        "Taxon_E",
+        "Taxon_F",
+        "Taxon_G",
+        "Taxon_H",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_K",
+        "Taxon_L"
+      ],
+      "has_all_branch_lengths": true,
+      "declared_rooting": "unspecified",
+      "newick": "(((Taxon_A:0.105,Taxon_B:0.13)97:0.055,(Taxon_C:0.16,Taxon_J:0.24)61:0.025)66:0.04,((Taxon_D:0.145,Taxon_E:0.11)86:0.058,(Taxon_F:0.175,Taxon_G:0.15)94:0.047)71:0.033,((Taxon_H:0.215,Taxon_I:0.185)98:0.08,(Taxon_K:0.115,Taxon_L:0.14)100:0.09)84:0.07);",
+      "issues": [
+        {
+          "severity": "info",
+          "code": "rooting_unspecified",
+          "message": "the file does not state whether the tree is rooted (the top node has 3 children)"
+        }
+      ]
+    },
+    {
+      "name": "partly_unresolved",
+      "file": "partly_unresolved.nwk",
+      "path": "data/example_trees/partly_unresolved.nwk",
+      "sha256": "e3dfc4b38ce0dc785d2c70f76b6b512305461f13a2c7c937d1aebba483940bb8",
+      "format": "newick",
+      "compression": null,
+      "n_taxa": 12,
+      "taxa": [
+        "Taxon_A",
+        "Taxon_B",
+        "Taxon_C",
+        "Taxon_D",
+        "Taxon_E",
+        "Taxon_F",
+        "Taxon_G",
+        "Taxon_H",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_K",
+        "Taxon_L"
+      ],
+      "has_all_branch_lengths": true,
+      "declared_rooting": "unspecified",
+      "newick": "((Taxon_A:0.112,Taxon_B:0.128,Taxon_C:0.2)90:0.078,((Taxon_D:0.15,Taxon_E:0.11)87:0.062,Taxon_F:0.19,Taxon_G:0.18)70:0.031,((Taxon_H:0.212,Taxon_I:0.188)99:0.088,(Taxon_J:0.225,(Taxon_K:0.118,Taxon_L:0.139)100:0.097)82:0.041)91:0.063);",
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "polytomy",
+          "message": "the tree is not fully resolved (polytomies: 2)"
+        },
+        {
+          "severity": "info",
+          "code": "rooting_unspecified",
+          "message": "the file does not state whether the tree is rooted (the top node has 3 children)"
+        }
+      ]
+    },
+    {
+      "name": "distant_topology",
+      "file": "distant_topology.nwk",
+      "path": "data/example_trees/distant_topology.nwk",
+      "sha256": "5aedb56a3397fa6460096c01dd7c3a50463dc5773563d4f5f2661a3fdf437660",
+      "format": "newick",
+      "compression": null,
+      "n_taxa": 12,
+      "taxa": [
+        "Taxon_A",
+        "Taxon_B",
+        "Taxon_C",
+        "Taxon_D",
+        "Taxon_E",
+        "Taxon_F",
+        "Taxon_G",
+        "Taxon_H",
+        "Taxon_I",
+        "Taxon_J",
+        "Taxon_K",
+        "Taxon_L"
+      ],
+      "has_all_branch_lengths": true,
+      "declared_rooting": "unspecified",
+      "newick": "(((Taxon_A:0.2,Taxon_H:0.18)40:0.02,Taxon_E:0.17)35:0.015,((Taxon_B:0.16,Taxon_K:0.19)38:0.018,(Taxon_D:0.15,Taxon_J:0.21)42:0.022)30:0.012,((Taxon_C:0.185,Taxon_G:0.165)37:0.017,(Taxon_F:0.175,(Taxon_I:0.195,Taxon_L:0.155)44:0.025)33:0.014)31:0.013);",
+      "issues": [
+        {
+          "severity": "info",
+          "code": "rooting_unspecified",
+          "message": "the file does not state whether the tree is rooted (the top node has 3 children)"
+        }
+      ]
+    }
+  ],
+  "methodology": [
+    "Unrooted mode: each branch divides the taxa into two sets, a bipartition or split. Splits with at least two taxa on both sides are non-trivial. A fully resolved unrooted tree has n-3 of them. The position of the root in the file is ignored, and the two branches at a bifurcating top node count as one.",
+    "The Robinson-Foulds (RF) distance is the number of non-trivial groups found in exactly one of the two trees, RF = |S(A) \\ S(B)| + |S(B) \\ S(A)| (Robinson & Foulds 1981).",
+    "The normalized RF distance is RF / 2(n-3), the largest value two fully resolved trees can have. A second value, RF / (|S(A)| + |S(B)|), is relative to the groups the trees actually contain. Both agree for fully resolved trees.",
+    "The weighted RF distance is the sum over all splits, terminal branches included, of the absolute difference in branch length; a split absent from a tree has length 0 there (Robinson & Foulds 1979). The branch score distance is the square root of the sum of squared differences (Kuhner & Felsenstein 1994).",
+    "Weighted distances are not computed if any branch length is missing.",
+    "Two groups conflict if they cannot occur in one tree. A group that is absent from the other tree without conflicting with it is only unresolved there.",
+    "Trees were clustered by average linkage. The groups come from the normalized RF distances, the dendrogram from the selected metric (rf)."
+  ],
+  "limitations": [
+    "RF counts differing groups without grading them. Moving a single taxon to a distant place can change many groups and even reach the maximum distance.",
+    "RF takes few distinct values and saturates quickly, so two pairs with equal RF can differ in very different ways. Smith (2020) discusses alternatives, which are not implemented here.",
+    "RF ignores branch support. A weakly supported group counts as much as a strongly supported one.",
+    "Branch-length-aware distances are meaningful only if both trees use the same units. This cannot be verified from the files.",
+    "A small distance shows that two trees are similar. It does not show that either is correct. Trees from the same data can share the same systematic error.",
+    "Rooted results are only as good as the root. The program does not infer or test roots.",
+    "No statistical test of topologies is performed. Whether data reject a topology has to be tested with the alignment, for example by a likelihood-based topology test."
+  ],
+  "references": [
+    "Colless DH (1982). Review of 'Phylogenetics: the theory and practice of phylogenetic systematics'. Systematic Zoology 31(1):100-104. doi:10.2307/2413420",
+    "Kuhner MK, Felsenstein J (1994). A simulation comparison of phylogeny algorithms under equal and unequal evolutionary rates. Molecular Biology and Evolution 11(3):459-468. doi:10.1093/oxfordjournals.molbev.a040126",
+    "Robinson DF, Foulds LR (1979). Comparison of weighted labelled trees. In: Horadam AF, Wallis WD (eds) Combinatorial Mathematics VI. Lecture Notes in Mathematics 748. Springer. doi:10.1007/BFb0102690",
+    "Robinson DF, Foulds LR (1981). Comparison of phylogenetic trees. Mathematical Biosciences 53(1-2):131-147. doi:10.1016/0025-5564(81)90043-2",
+    "Sackin MJ (1972). 'Good' and 'bad' phenograms. Systematic Biology 21(2):225-226. doi:10.1093/sysbio/21.2.225",
+    "Smith MR (2020). Information theoretic generalized Robinson-Foulds metrics for comparing phylogenetic trees. Bioinformatics 36(20):5007-5013. doi:10.1093/bioinformatics/btaa614"
+  ],
+  "figures": [
+    {
+      "key": "rf_heatmap",
+      "title": "RF distance matrix",
+      "caption": "Pairwise unrooted RF distances on 12 taxa. The colour scale ends at 18, the maximum for fully resolved trees. Trees are ordered as in the dendrogram.",
+      "png": "figures/rf_heatmap.png",
+      "svg": "figures/rf_heatmap.svg"
+    },
+    {
+      "key": "similarity_matrix",
+      "title": "Tree similarity matrix",
+      "caption": "Similarity is 1 minus the normalized RF distance: 1 for identical topologies, 0 for fully resolved trees without a common non-trivial group.",
+      "png": "figures/similarity_matrix.png",
+      "svg": "figures/similarity_matrix.svg"
+    },
+    {
+      "key": "dendrogram",
+      "title": "Hierarchical clustering of the trees",
+      "caption": "Clustering of the trees by RF distance with average linkage. Cophenetic correlation: 0.994. This dendrogram groups trees by similarity. It is not a phylogeny.",
+      "png": "figures/dendrogram.png",
+      "svg": "figures/dendrogram.svg"
+    },
+    {
+      "key": "branch_lengths",
+      "title": "Branch length distributions",
+      "caption": "Dots are individual branches; boxes show median and quartiles, whiskers the most extreme values within 1.5 interquartile ranges. Comparable only if all trees use the same units.",
+      "png": "figures/branch_lengths.png",
+      "svg": "figures/branch_lengths.svg"
+    },
+    {
+      "key": "tree_statistics",
+      "title": "Tree statistics",
+      "caption": "Descriptive statistics of the analysed trees. Resolution is the number of non-trivial splits divided by n-3, so 1 means fully resolved. Root-to-tip distance appears only if all trees are rooted.",
+      "png": "figures/tree_statistics.png",
+      "svg": "figures/tree_statistics.svg"
+    }
+  ],
+  "reproducibility": {
+    "command": "phylocompare batch --input data/example_trees/reference.nwk --input data/example_trees/one_split_changed.nwk --input data/example_trees/taxon_moved.nwk --input data/example_trees/partly_unresolved.nwk --input data/example_trees/distant_topology.nwk --output results/batch --dpi 150",
+    "environment": {
+      "phylocompare": "1.0.0",
+      "python": "3.12.3",
+      "platform": "Linux x86_64",
+      "dependencies": {
+        "biopython": "1.89",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "jinja2": "3.1.6",
+        "typer": "0.29.5",
+        "pyyaml": "6.0.5"
+      }
+    }
+  },
+  "taxa": {
+    "policy": "strict",
+    "identical_taxon_sets": true,
+    "n_shared": 12,
+    "shared": [
+      "Taxon_A",
+      "Taxon_B",
+      "Taxon_C",
+      "Taxon_D",
+      "Taxon_E",
+      "Taxon_F",
+      "Taxon_G",
+      "Taxon_H",
+      "Taxon_I",
+      "Taxon_J",
+      "Taxon_K",
+      "Taxon_L"
+    ],
+    "not_shared_by_all": {
+      "reference": [],
+      "one_split_changed": [],
+      "taxon_moved": [],
+      "partly_unresolved": [],
+      "distant_topology": []
+    },
+    "removed_before_comparison": {
+      "reference": [],
+      "one_split_changed": [],
+      "taxon_moved": [],
+      "partly_unresolved": [],
+      "distant_topology": []
+    },
+    "possible_label_variants": []
+  },
+  "rooting": [
+    {
+      "tree": "reference",
+      "declared": "unspecified",
+      "evidence": "no rooting statement in the input",
+      "top_node_children": 3,
+      "analysed_as": "unrooted",
+      "basis": "root position ignored",
+      "outgroup": [],
+      "warnings": []
+    },
+    {
+      "tree": "one_split_changed",
+      "declared": "unspecified",
+      "evidence": "no rooting statement in the input",
+      "top_node_children": 3,
+      "analysed_as": "unrooted",
+      "basis": "root position ignored",
+      "outgroup": [],
+      "warnings": []
+    },
+    {
+      "tree": "taxon_moved",
+      "declared": "unspecified",
+      "evidence": "no rooting statement in the input",
+      "top_node_children": 3,
+      "analysed_as": "unrooted",
+      "basis": "root position ignored",
+      "outgroup": [],
+      "warnings": []
+    },
+    {
+      "tree": "partly_unresolved",
+      "declared": "unspecified",
+      "evidence": "no rooting statement in the input",
+      "top_node_children": 3,
+      "analysed_as": "unrooted",
+      "basis": "root position ignored",
+      "outgroup": [],
+      "warnings": []
+    },
+    {
+      "tree": "distant_topology",
+      "declared": "unspecified",
+      "evidence": "no rooting statement in the input",
+      "top_node_children": 3,
+      "analysed_as": "unrooted",
+      "basis": "root position ignored",
+      "outgroup": [],
+      "warnings": []
+    }
+  ],
+  "tree_statistics": [
+    {
+      "name": "reference",
+      "n_taxa": 12,
+      "n_terminal_nodes": 12,
+      "n_internal_nodes": 10,
+      "n_branches": 21,
+      "n_polytomies": 0,
+      "resolution": 1.0,
+      "root_dependent_valid": false,
+      "max_depth_edges": 4,
+      "max_root_to_tip": 0.36,
+      "mean_root_to_tip": 0.2775,
+      "total_length": 2.415000000000001,
+      "mean_branch_length": 0.11500000000000005,
+      "median_branch_length": 0.11,
+      "min_branch_length": 0.03,
+      "max_branch_length": 0.23,
+      "n_missing_lengths": 0,
+      "n_zero_lengths": 0,
+      "n_negative_lengths": 0,
+      "sackin_index": null,
+      "colless_index": null,
+      "colless_normalized": null,
+      "cherries": null
+    },
+    {
+      "name": "one_split_changed",
+      "n_taxa": 12,
+      "n_terminal_nodes": 12,
+      "n_internal_nodes": 10,
+      "n_branches": 21,
+      "n_polytomies": 0,
+      "resolution": 1.0,
+      "root_dependent_valid": false,
+      "max_depth_edges": 4,
+      "max_root_to_tip": 0.355,
+      "mean_root_to_tip": 0.27191666666666664,
+      "total_length": 2.3800000000000003,
+      "mean_branch_length": 0.11333333333333336,
+      "median_branch_length": 0.115,
+      "min_branch_length": 0.02,
+      "max_branch_length": 0.22,
+      "n_missing_lengths": 0,
+      "n_zero_lengths": 0,
+      "n_negative_lengths": 0,
+      "sackin_index": null,
+      "colless_index": null,
+      "colless_normalized": null,
+      "cherries": null
+    },
+    {
+      "name": "taxon_moved",
+      "n_taxa": 12,
+      "n_terminal_nodes": 12,
+      "n_internal_nodes": 10,
+      "n_branches": 21,
+      "n_polytomies": 0,
+      "resolution": 1.0,
+      "root_dependent_valid": false,
+      "max_depth_edges": 3,
+      "max_root_to_tip": 0.365,
+      "mean_root_to_tip": 0.2626666666666667,
+      "total_length": 2.3680000000000003,
+      "mean_branch_length": 0.11276190476190477,
+      "median_branch_length": 0.11,
+      "min_branch_length": 0.025,
+      "max_branch_length": 0.24,
+      "n_missing_lengths": 0,
+      "n_zero_lengths": 0,
+      "n_negative_lengths": 0,
+      "sackin_index": null,
+      "colless_index": null,
+      "colless_normalized": null,
+      "cherries": null
+    },
+    {
+      "name": "partly_unresolved",
+      "n_taxa": 12,
+      "n_terminal_nodes": 12,
+      "n_internal_nodes": 8,
+      "n_branches": 19,
+      "n_polytomies": 2,
+      "resolution": 0.7777777777777778,
+      "root_dependent_valid": false,
+      "max_depth_edges": 4,
+      "max_root_to_tip": 0.363,
+      "mean_root_to_tip": 0.27016666666666667,
+      "total_length": 2.412,
+      "mean_branch_length": 0.12694736842105261,
+      "median_branch_length": 0.118,
+      "min_branch_length": 0.031,
+      "max_branch_length": 0.225,
+      "n_missing_lengths": 0,
+      "n_zero_lengths": 0,
+      "n_negative_lengths": 0,
+      "sackin_index": null,
+      "colless_index": null,
+      "colless_normalized": null,
+      "cherries": null
+    },
+    {
+      "name": "distant_topology",
+      "n_taxa": 12,
+      "n_terminal_nodes": 12,
+      "n_internal_nodes": 10,
+      "n_branches": 21,
+      "n_polytomies": 0,
+      "resolution": 1.0,
+      "root_dependent_valid": false,
+      "max_depth_edges": 4,
+      "max_root_to_tip": 0.247,
+      "mean_root_to_tip": 0.21158333333333332,
+      "total_length": 2.2909999999999995,
+      "mean_branch_length": 0.10909523809523806,
+      "median_branch_length": 0.155,
+      "min_branch_length": 0.012,
+      "max_branch_length": 0.21,
+      "n_missing_lengths": 0,
+      "n_zero_lengths": 0,
+      "n_negative_lengths": 0,
+      "sackin_index": null,
+      "colless_index": null,
+      "colless_normalized": null,
+      "cherries": null
+    }
+  ],
+  "analysed_trees": [
+    {
+      "name": "reference",
+      "newick": "(((Taxon_A:0.11,Taxon_B:0.125)98:0.05,Taxon_C:0.18)91:0.075,((Taxon_D:0.14,Taxon_E:0.105)88:0.06,(Taxon_F:0.17,Taxon_G:0.155)95:0.045)72:0.03,((Taxon_H:0.21,Taxon_I:0.19)99:0.085,(Taxon_J:0.23,(Taxon_K:0.12,Taxon_L:0.135)100:0.095)83:0.04)90:0.065);",
+      "changes": []
+    },
+    {
+      "name": "one_split_changed",
+      "newick": "(((Taxon_A:0.115,Taxon_C:0.15)54:0.02,Taxon_B:0.135)89:0.08,((Taxon_D:0.15,Taxon_E:0.1)85:0.055,(Taxon_F:0.165,Taxon_G:0.16)96:0.05)70:0.028,((Taxon_H:0.205,Taxon_I:0.2)99:0.09,(Taxon_J:0.22,(Taxon_K:0.125,Taxon_L:0.13)100:0.1)80:0.042)92:0.06);",
+      "changes": []
+    },
+    {
+      "name": "taxon_moved",
+      "newick": "(((Taxon_A:0.105,Taxon_B:0.13)97:0.055,(Taxon_C:0.16,Taxon_J:0.24)61:0.025)66:0.04,((Taxon_D:0.145,Taxon_E:0.11)86:0.058,(Taxon_F:0.175,Taxon_G:0.15)94:0.047)71:0.033,((Taxon_H:0.215,Taxon_I:0.185)98:0.08,(Taxon_K:0.115,Taxon_L:0.14)100:0.09)84:0.07);",
+      "changes": []
+    },
+    {
+      "name": "partly_unresolved",
+      "newick": "((Taxon_A:0.112,Taxon_B:0.128,Taxon_C:0.2)90:0.078,((Taxon_D:0.15,Taxon_E:0.11)87:0.062,Taxon_F:0.19,Taxon_G:0.18)70:0.031,((Taxon_H:0.212,Taxon_I:0.188)99:0.088,(Taxon_J:0.225,(Taxon_K:0.118,Taxon_L:0.139)100:0.097)82:0.041)91:0.063);",
+      "changes": []
+    },
+    {
+      "name": "distant_topology",
+      "newick": "(((Taxon_A:0.2,Taxon_H:0.18)40:0.02,Taxon_E:0.17)35:0.015,((Taxon_B:0.16,Taxon_K:0.19)38:0.018,(Taxon_D:0.15,Taxon_J:0.21)42:0.022)30:0.012,((Taxon_C:0.185,Taxon_G:0.165)37:0.017,(Taxon_F:0.175,(Taxon_I:0.195,Taxon_L:0.155)44:0.025)33:0.014)31:0.013);",
+      "changes": []
+    }
+  ],
+  "tree_names": [
+    "reference",
+    "one_split_changed",
+    "taxon_moved",
+    "partly_unresolved",
+    "distant_topology"
+  ],
+  "max_rf": 18,
+  "distance_matrices": {
+    "rf": [
+      [
+        0.0,
+        2.0,
+        6.0,
+        2.0,
+        18.0
+      ],
+      [
+        2.0,
+        0.0,
+        8.0,
+        2.0,
+        18.0
+      ],
+      [
+        6.0,
+        8.0,
+        0.0,
+        8.0,
+        18.0
+      ],
+      [
+        2.0,
+        2.0,
+        8.0,
+        0.0,
+        16.0
+      ],
+      [
+        18.0,
+        18.0,
+        18.0,
+        16.0,
+        0.0
+      ]
+    ],
+    "nrf": [
+      [
+        0.0,
+        0.1111111111111111,
+        0.3333333333333333,
+        0.1111111111111111,
+        1.0
+      ],
+      [
+        0.1111111111111111,
+        0.0,
+        0.4444444444444444,
+        0.1111111111111111,
+        1.0
+      ],
+      [
+        0.3333333333333333,
+        0.4444444444444444,
+        0.0,
+        0.4444444444444444,
+        1.0
+      ],
+      [
+        0.1111111111111111,
+        0.1111111111111111,
+        0.4444444444444444,
+        0.0,
+        0.8888888888888888
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.8888888888888888,
+        0.0
+      ]
+    ],
+    "wrf": [
+      [
+        0.0,
+        0.20900000000000002,
+        0.417,
+        0.20900000000000002,
+        1.0660000000000003
+      ],
+      [
+        0.20900000000000002,
+        0.0,
+        0.548,
+        0.24600000000000002,
+        1.0410000000000001
+      ],
+      [
+        0.417,
+        0.548,
+        0.0,
+        0.5640000000000001,
+        1.0490000000000002
+      ],
+      [
+        0.20900000000000002,
+        0.24600000000000002,
+        0.5640000000000001,
+        0.0,
+        0.9830000000000001
+      ],
+      [
+        1.0660000000000003,
+        1.0410000000000001,
+        1.0490000000000002,
+        0.9830000000000001,
+        0.0
+      ]
+    ],
+    "bsd": [
+      [
+        0.0,
+        0.06732755750805164,
+        0.13934489585198306,
+        0.07856844150166147,
+        0.24496122142086083
+      ],
+      [
+        0.06732755750805164,
+        0.0,
+        0.1550225790006088,
+        0.08376156636548772,
+        0.24316455333785802
+      ],
+      [
+        0.13934489585198306,
+        0.1550225790006088,
+        0.0,
+        0.16517263695903145,
+        0.23799789915039168
+      ],
+      [
+        0.07856844150166147,
+        0.08376156636548772,
+        0.16517263695903145,
+        0.0,
+        0.2373373127007214
+      ],
+      [
+        0.24496122142086083,
+        0.24316455333785802,
+        0.23799789915039168,
+        0.2373373127007214,
+        0.0
+      ]
+    ]
+  },
+  "unavailable_matrices": {},
+  "similarity_matrix": [
+    [
+      1.0,
+      0.8888888888888888,
+      0.6666666666666667,
+      0.8888888888888888,
+      0.0
+    ],
+    [
+      0.8888888888888888,
+      1.0,
+      0.5555555555555556,
+      0.8888888888888888,
+      0.0
+    ],
+    [
+      0.6666666666666667,
+      0.5555555555555556,
+      1.0,
+      0.5555555555555556,
+      0.0
+    ],
+    [
+      0.8888888888888888,
+      0.8888888888888888,
+      0.5555555555555556,
+      1.0,
+      0.11111111111111116
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.11111111111111116,
+      1.0
+    ]
+  ],
+  "distance_summary": {
+    "rf": {
+      "mean": 9.8,
+      "median": 8.0,
+      "minimum": 2.0,
+      "maximum": 18.0
+    },
+    "nrf": {
+      "mean": 0.5444444444444445,
+      "median": 0.4444444444444444,
+      "minimum": 0.1111111111111111,
+      "maximum": 1.0
+    },
+    "wrf": {
+      "mean": 0.6332000000000001,
+      "median": 0.556,
+      "minimum": 0.20900000000000002,
+      "maximum": 1.0660000000000003
+    },
+    "bsd": {
+      "mean": 0.16526586637966562,
+      "median": 0.16009760797982014,
+      "minimum": 0.06732755750805164,
+      "maximum": 0.24496122142086083
+    }
+  },
+  "mean_distance_per_tree": {
+    "reference": 7.0,
+    "one_split_changed": 7.5,
+    "taxon_moved": 10.0,
+    "partly_unresolved": 7.0,
+    "distant_topology": 17.5
+  },
+  "clustering": {
+    "method": "average",
+    "linkage": [
+      [
+        0.0,
+        1.0,
+        2.0,
+        2.0
+      ],
+      [
+        3.0,
+        5.0,
+        2.0,
+        3.0
+      ],
+      [
+        2.0,
+        6.0,
+        7.333333333333333,
+        4.0
+      ],
+      [
+        4.0,
+        7.0,
+        17.5,
+        5.0
+      ]
+    ],
+    "leaf_order": [
+      4,
+      2,
+      3,
+      0,
+      1
+    ],
+    "cophenetic_correlation": 0.9935923353593672
+  },
+  "topology_groups": [
+    [
+      "distant_topology"
+    ],
+    [
+      "one_split_changed"
+    ],
+    [
+      "partly_unresolved"
+    ],
+    [
+      "reference"
+    ],
+    [
+      "taxon_moved"
+    ]
+  ],
+  "cluster_assignment": {
+    "reference": 1,
+    "one_split_changed": 1,
+    "taxon_moved": 1,
+    "partly_unresolved": 1,
+    "distant_topology": 2
+  },
+  "group_kind": "bipartition",
+  "group_frequencies": [
+    {
+      "group": "Taxon_D, Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 4,
+      "frequency": 0.8
+    },
+    {
+      "group": "Taxon_H, Taxon_I | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_J, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 4,
+      "frequency": 0.8
+    },
+    {
+      "group": "Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J",
+      "size": 2,
+      "n_trees": 4,
+      "frequency": 0.8
+    },
+    {
+      "group": "Taxon_D, Taxon_E, Taxon_F, Taxon_G | Taxon_A, Taxon_B, Taxon_C, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 4,
+      "n_trees": 4,
+      "frequency": 0.8
+    },
+    {
+      "group": "Taxon_F, Taxon_G | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 3,
+      "frequency": 0.6
+    },
+    {
+      "group": "Taxon_A, Taxon_B, Taxon_C | Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 3,
+      "n_trees": 3,
+      "frequency": 0.6
+    },
+    {
+      "group": "Taxon_J, Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I",
+      "size": 3,
+      "n_trees": 3,
+      "frequency": 0.6
+    },
+    {
+      "group": "Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G",
+      "size": 5,
+      "n_trees": 3,
+      "frequency": 0.6
+    },
+    {
+      "group": "Taxon_A, Taxon_B | Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 2,
+      "frequency": 0.4
+    },
+    {
+      "group": "Taxon_A, Taxon_C | Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_A, Taxon_H | Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_B, Taxon_K | Taxon_A, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_L",
+      "size": 2,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_C, Taxon_G | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_C, Taxon_J | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_D, Taxon_J | Taxon_A, Taxon_B, Taxon_C, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_K, Taxon_L",
+      "size": 2,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_I, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_J, Taxon_K",
+      "size": 2,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_A, Taxon_E, Taxon_H | Taxon_B, Taxon_C, Taxon_D, Taxon_F, Taxon_G, Taxon_I, Taxon_J, Taxon_K, Taxon_L",
+      "size": 3,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_F, Taxon_I, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_G, Taxon_H, Taxon_J, Taxon_K",
+      "size": 3,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_A, Taxon_B, Taxon_C, Taxon_J | Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_K, Taxon_L",
+      "size": 4,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_B, Taxon_D, Taxon_J, Taxon_K | Taxon_A, Taxon_C, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_L",
+      "size": 4,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_H, Taxon_I, Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_J",
+      "size": 4,
+      "n_trees": 1,
+      "frequency": 0.2
+    },
+    {
+      "group": "Taxon_C, Taxon_F, Taxon_G, Taxon_I, Taxon_L | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_H, Taxon_J, Taxon_K",
+      "size": 5,
+      "n_trees": 1,
+      "frequency": 0.2
+    }
+  ],
+  "interpretation": [
+    "5 trees were compared on 12 taxa. The mean pairwise unrooted RF distance is 9.80 (median 8, range 2 to 18; maximum possible 18).",
+    "No two trees have the same topology.",
+    "Of 22 non-trivial bipartitions found in at least one tree, none occur in every tree.",
+    "Cutting the average-linkage dendrogram of normalized RF distances at 0.5 gives 2 groups. This threshold is a user setting and has no statistical meaning.",
+    "At least one tree is not fully resolved. Its distances to other trees cannot reach the maximum, which can make it look closer than it is."
+  ]
+}

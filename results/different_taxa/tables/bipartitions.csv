@@ -1,0 +1,6 @@
+id,group,members,size,status,missing_from,relation,support_a,support_b,length_a,length_b,conflicts_with
+S1,"Taxon_A, Taxon_B | Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",Taxon_A; Taxon_B,2,shared,,present_in_both,98.0,98.0,0.05,0.05,
+S2,"Taxon_D, Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_F, Taxon_H, Taxon_K",Taxon_D; Taxon_E,2,shared,,present_in_both,88.0,88.0,0.06,0.06,
+S3,"Taxon_H, Taxon_K | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F",Taxon_H; Taxon_K,2,shared,,present_in_both,90.0,90.0,0.065,0.065,
+S4,"Taxon_A, Taxon_B, Taxon_C | Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_K",Taxon_A; Taxon_B; Taxon_C,3,shared,,present_in_both,91.0,91.0,0.075,0.075,
+S5,"Taxon_D, Taxon_E, Taxon_F | Taxon_A, Taxon_B, Taxon_C, Taxon_H, Taxon_K",Taxon_D; Taxon_E; Taxon_F,3,shared,,present_in_both,72.0,72.0,0.03,0.03,

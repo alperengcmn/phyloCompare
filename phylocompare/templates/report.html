@@ -1,0 +1,224 @@
+{% macro na(v, d=4) %}{% if v is none %}<span class="na">n/a</span>{% else %}{{ v|num(d) }}{% endif %}{% endmacro %}
+{% macro figure(key) %}
+{% for f in r.figures if f.key == key %}
+<figure id="fig-{{ f.key }}">
+  <img src="data:image/svg+xml;base64,{{ embedded[f.key] }}" alt="{{ f.title }}. {{ f.caption }}">
+  <figcaption><strong>{{ f.title }}.</strong> {{ f.caption }}</figcaption>
+</figure>
+{% endfor %}
+{% endmacro %}
+{% macro group_table(records, pair) %}
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Group</th><th class="n">Size</th><th>Relation to the other tree</th><th class="n">Support A</th><th class="n">Support B</th><th class="n">Length A</th><th class="n">Length B</th></tr></thead>
+<tbody>
+{% for g in records %}
+<tr><td>{{ g.id }}</td><td class="taxa">{{ g.group|short }}</td><td class="n">{{ g.size }}</td><td>{{ g.relation|replace("_", " ") }}{% if g.conflicts_with %} with {{ g.conflicts_with|join(", ")|short }}{% endif %}</td><td class="n">{{ na(g.support_a) }}</td><td class="n">{{ na(g.support_b) }}</td><td class="n">{{ na(g.length_a) }}</td><td class="n">{{ na(g.length_b) }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhyloCompare: {{ r.title }}</title>
+<style>
+:root { --ink:#191919; --muted:#5f5f5f; --line:#dedede; --soft:#f5f6f7; --a:#1b64be; --b:#b94c12; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:#fff; font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main, header .in { max-width:1040px; margin:0 auto; padding:0 24px; }
+header { border-bottom:1px solid var(--line); padding:34px 0 22px; }
+h1 { font-size:1.9rem; line-height:1.2; margin:0 0 6px; overflow-wrap:anywhere; }
+h2 { font-size:1.3rem; margin:52px 0 12px; padding-top:16px; border-top:1px solid var(--line); }
+h3 { font-size:1.02rem; margin:28px 0 8px; }
+.meta, figcaption, .note { color:var(--muted); font-size:.9rem; }
+ul { padding-left:1.3em; }
+nav { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:16px; font-size:.92rem; }
+a { color:var(--a); }
+.facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:18px 28px; margin:26px 0 10px; }
+td code { overflow-wrap:anywhere; }
+.facts dt { color:var(--muted); font-size:.86rem; }
+.facts dd { margin:0; font-size:1.65rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.facts dd small { font-size:.86rem; font-weight:400; color:var(--muted); display:block; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.9rem; margin:8px 0 6px; }
+th, td { text-align:left; padding:6px 12px 6px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { vertical-align:bottom; }
+th { font-weight:600; border-bottom-color:#a8a8a8; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+th.n { min-width:4.5rem; }
+td.n { white-space:nowrap; }
+.taxa { overflow-wrap:anywhere; min-width:12rem; }
+.na { color:#767676; }
+figure { margin:22px 0 30px; }
+figure img { max-width:100%; height:auto; display:block; }
+figcaption { margin-top:8px; max-width:78ch; }
+p, main > ul, main > ol { max-width:78ch; }
+li { margin:6px 0; }
+.warn { background:#fff6e5; border:1px solid #efd9ab; border-radius:4px; padding:10px 14px; margin:12px 0; max-width:78ch; }
+code, pre { font:0.86rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+pre { background:var(--soft); padding:12px 14px; overflow-x:auto; border-radius:4px; white-space:pre-wrap; overflow-wrap:anywhere; }
+summary { cursor:pointer; color:var(--a); }
+footer { margin:60px 0 40px; color:var(--muted); font-size:.86rem; }
+@media print { nav { display:none; } h2 { break-after:avoid; } figure, tr { break-inside:avoid; } }
+</style>
+</head>
+<body>
+{% set c = r.configuration %}
+{% set pair = r.analysis == "pairwise" %}
+<header><div class="in">
+<h1>{{ r.title }}</h1>
+<div class="meta">Phylogenetic tree comparison, {{ c.mode }} mode. PhyloCompare {{ r.software.version }}, {{ r.generated_at }}</div>
+<nav aria-label="Sections">
+<a href="#interpretation">Interpretation</a><a href="#inputs">Input trees</a><a href="#topology">Topology</a>{% if pair %}<a href="#groups">Shared and unique groups</a><a href="#branches">Branch lengths</a>{% endif %}<a href="#statistics">Statistics</a><a href="#methods">Methods</a><a href="#limits">Limitations</a><a href="#repro">Reproducibility</a>
+</nav>
+</div></header>
+<main>
+{% if pair %}
+{% set rf = r.distances.robinson_foulds %}{% set w = r.distances.weighted %}
+<dl class="facts">
+<div><dt>RF distance ({{ rf.mode }})</dt><dd>{{ rf.rf }}<small>of at most {{ rf.max_rf }}</small></dd></div>
+<div><dt>Normalized RF</dt><dd>{{ na(rf.normalized) }}<small>0 = same topology, 1 = maximum</small></dd></div>
+<div><dt>Shared {{ "clades" if r.clades else "bipartitions" }}</dt><dd>{{ rf.shared }}<small>{{ rf.unique_a }} only in A, {{ rf.unique_b }} only in B</small></dd></div>
+<div><dt>Weighted RF</dt><dd>{{ na(w.weighted_rf) }}<small>{% if w.available %}branch score {{ na(w.branch_score) }}{% else %}not available{% endif %}</small></dd></div>
+<div><dt>Taxa compared</dt><dd>{{ rf.n_taxa }}<small>{{ "identical taxon sets" if r.taxa.identical_taxon_sets else "after pruning" }}</small></dd></div>
+</dl>
+{% else %}
+{% set s = r.distance_summary.rf %}
+<dl class="facts">
+<div><dt>Trees</dt><dd>{{ r.tree_names|length }}<small>{{ r.topology_groups|length }} distinct topologies</small></dd></div>
+<div><dt>Taxa compared</dt><dd>{{ r.taxa.n_shared }}<small>{{ "identical taxon sets" if r.taxa.identical_taxon_sets else "after pruning" }}</small></dd></div>
+<div><dt>Mean RF distance ({{ c.mode }})</dt><dd>{{ na(s.mean) }}<small>of at most {{ r.max_rf }}</small></dd></div>
+<div><dt>Median RF distance</dt><dd>{{ na(s.median) }}<small>range {{ na(s.minimum) }} to {{ na(s.maximum) }}</small></dd></div>
+</dl>
+{% endif %}
+
+<h2 id="interpretation">Interpretation</h2>
+<ul>{% for t in r.interpretation %}<li>{{ t }}</li>{% endfor %}</ul>
+{{ figure("side_by_side") }}
+
+<h2 id="inputs">Input trees</h2>
+<div class="scroll"><table>
+<thead><tr><th>Tree</th><th>File</th><th>Format</th><th class="n">Taxa</th><th>All lengths</th><th>Rooting in file</th><th>Analysed as</th><th>Basis</th></tr></thead><tbody>
+{% for i in r.inputs %}{% set q = r.rooting[loop.index0] %}
+<tr><td>{% if pair %}{{ "AB"[loop.index0] }}: {% endif %}{{ i.name }}</td><td class="taxa">{{ i.file }}</td><td>{{ i.format }}{% if i.compression %} ({{ i.compression }}){% endif %}</td><td class="n">{{ i.n_taxa }}</td><td>{{ "yes" if i.has_all_branch_lengths else "no" }}</td><td>{{ q.declared }}</td><td>{{ q.analysed_as }}</td><td>{{ q.basis }}</td></tr>
+{% endfor %}</tbody></table></div>
+<h3>Taxon compatibility</h3>
+{% if r.taxa.identical_taxon_sets %}
+<p>All trees contain the same {{ r.taxa.n_shared }} taxa. Nothing was removed.</p>
+{% else %}
+<div class="warn">The taxon sets differ. Copies of the trees were pruned to the {{ r.taxa.n_shared }} shared taxa. The input files are unchanged.</div>
+<div class="scroll"><table><thead><tr><th>Tree</th><th>Taxa removed before the comparison</th></tr></thead><tbody>
+{% for name, removed in r.taxa.removed_before_comparison.items() %}<tr><td>{{ name }}</td><td class="taxa">{{ removed|join(", ") if removed else "none" }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if r.taxa.possible_label_variants %}<div class="warn">Possibly the same taxon written differently (not merged): {% for v in r.taxa.possible_label_variants %}{{ v|join(" / ") }}{{ "; " if not loop.last }}{% endfor %}</div>{% endif %}
+{% endif %}
+<h3>Validation messages</h3>
+{% if r.inputs|map(attribute="issues")|map("length")|sum %}
+<ul>{% for i in r.inputs %}{% for q in i.issues %}<li>{{ i.name }}, {{ q.severity }}: {{ q.message }}</li>{% endfor %}{% endfor %}</ul>
+{% else %}<p>No issues were found.</p>{% endif %}
+
+<h2 id="topology">Topology</h2>
+{% if pair %}
+<div class="scroll"><table><thead><tr><th>Quantity</th><th class="n">{{ rf.mode|capitalize }}</th>{% if r.distances.unrooted_robinson_foulds %}<th class="n">Unrooted, for reference</th>{% endif %}</tr></thead><tbody>
+{% for key, label in [("rf","RF distance"),("max_rf","Maximum for fully resolved trees"),("normalized","Normalized RF"),("normalized_by_splits","RF relative to groups present"),("similarity","Similarity (1 - normalized RF)"),("shared","Shared groups"),("unique_a","Only in A"),("unique_b","Only in B")] %}
+<tr><td>{{ label }}</td><td class="n">{{ na(rf[key]) }}</td>{% if r.distances.unrooted_robinson_foulds %}<td class="n">{{ na(r.distances.unrooted_robinson_foulds[key]) }}</td>{% endif %}</tr>
+{% endfor %}</tbody></table></div>
+{{ figure("tree_A") }}{{ figure("tree_B") }}
+<h2 id="groups">Shared and unique groups</h2>
+{{ figure("shared_unique_groups") }}
+{% for block in [r.clades, r.bipartitions] if block %}
+<h3>{{ "Clades (rooted)" if block.kind == "clade" else "Bipartitions (unrooted)" }}</h3>
+{% for status, label in [("shared","Shared"),("unique_to_A","Only in tree A (missing from B)"),("unique_to_B","Only in tree B (missing from A)")] %}
+{% set rows = block.records|selectattr("status","equalto",status)|list %}
+<h3>{{ label }}: {{ rows|length }}</h3>
+{% if rows %}{{ group_table(rows, true) }}{% endif %}
+{% endfor %}
+{% endfor %}
+
+<h2 id="branches">Branch lengths</h2>
+{% set b = r.branches %}
+{% for t in b.warnings %}<div class="warn">{{ t }}</div>{% endfor %}
+{% if b.n_measured %}
+<div class="scroll"><table><thead><tr><th>Quantity</th><th class="n">Value</th></tr></thead><tbody>
+{% if w.available %}
+<tr><td>Weighted RF distance</td><td class="n">{{ na(w.weighted_rf, 6) }}</td></tr>
+<tr><td>Weighted RF relative to the summed length of both trees</td><td class="n">{{ na(w.relative_weighted_rf) }}</td></tr>
+<tr><td>Branch score distance</td><td class="n">{{ na(w.branch_score, 6) }}</td></tr>
+{% endif %}
+<tr><td>Shared branches with lengths in both trees</td><td class="n">{{ b.n_measured }}</td></tr>
+<tr><td>Mean difference (A - B)</td><td class="n">{{ na(b.mean_difference) }}</td></tr>
+<tr><td>Mean absolute difference</td><td class="n">{{ na(b.mean_absolute_difference) }}</td></tr>
+<tr><td>Median absolute difference</td><td class="n">{{ na(b.median_absolute_difference) }}</td></tr>
+<tr><td>Largest absolute difference</td><td class="n">{{ na(b.max_absolute_difference) }}</td></tr>
+<tr><td>Total length of A / total length of B</td><td class="n">{{ na(b.total_length_ratio) }}</td></tr>
+<tr><td>Pearson correlation</td><td class="n">{{ na(b.pearson_r) }}</td></tr>
+<tr><td>Spearman correlation</td><td class="n">{{ na(b.spearman_rho) }}</td></tr>
+</tbody></table></div>
+<p class="note">Branches within a tree are not independent observations, so no p-values are given for the correlations.</p>
+{% if not w.available %}<p>Weighted distances were not computed: {{ w.reason }}.</p>{% endif %}
+{{ figure("branch_lengths") }}
+<details><summary>Lengths of all {{ b.pairs|length }} corresponding branches</summary>
+<div class="scroll"><table><thead><tr><th>Branch</th><th>Type</th><th class="n">A</th><th class="n">B</th><th class="n">A - B</th><th class="n">Relative</th></tr></thead><tbody>
+{% for p in b.pairs %}<tr><td class="taxa">{{ p.group|short }}</td><td>{{ "terminal" if p.terminal else "internal" }}</td><td class="n">{{ na(p.length_a) }}</td><td class="n">{{ na(p.length_b) }}</td><td class="n">{{ na(p.difference) }}</td><td class="n">{{ na(p.relative_difference) }}</td></tr>{% endfor %}
+</tbody></table></div></details>
+{% else %}<p>No shared branch has a length in both trees, so branch lengths were not compared.</p>{% endif %}
+{% else %}
+{{ figure("rf_heatmap") }}{{ figure("similarity_matrix") }}{{ figure("dendrogram") }}
+<h3>Distance summary</h3>
+<div class="scroll"><table><thead><tr><th>Metric</th><th class="n">Mean</th><th class="n">Median</th><th class="n">Minimum</th><th class="n">Maximum</th></tr></thead><tbody>
+{% for k, label in [("rf","RF"),("nrf","Normalized RF"),("wrf","Weighted RF"),("bsd","Branch score")] if k in r.distance_summary %}{% set d = r.distance_summary[k] %}<tr><td>{{ label }}</td><td class="n">{{ na(d.mean) }}</td><td class="n">{{ na(d.median) }}</td><td class="n">{{ na(d.minimum) }}</td><td class="n">{{ na(d.maximum) }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h3>Groups of trees</h3>
+<div class="scroll"><table><thead><tr><th>Tree</th><th class="n">Cluster at threshold {{ c.cluster_threshold }}</th><th class="n">Mean {{ r.metric_label }} to the others</th></tr></thead><tbody>
+{% for name in r.tree_names %}<tr><td>{{ name }}</td><td class="n">{{ r.cluster_assignment[name] }}</td><td class="n">{{ na(r.mean_distance_per_tree[name]) }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h3>How often each {{ r.group_kind }} occurs</h3>
+<p class="note">Frequencies in the supplied trees. They are support values only if the trees are a bootstrap or posterior sample.{% if r.group_frequencies|length > 50 %} The first 50 of {{ r.group_frequencies|length }} are shown; the CSV table has all.{% endif %}</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th class="n">Trees</th><th class="n">Frequency</th></tr></thead><tbody>
+{% for g in r.group_frequencies[:50] %}<tr><td class="taxa">{{ g.group|short }}</td><td class="n">{{ g.n_trees }}</td><td class="n">{{ na(g.frequency) }}</td></tr>{% endfor %}
+</tbody></table></div>
+{{ figure("branch_lengths") }}
+{% endif %}
+
+<h2 id="statistics">Tree statistics</h2>
+{{ figure("tree_statistics") }}
+{% set rows = [("n_taxa","Taxa (terminal nodes)"),("n_internal_nodes","Internal nodes, top node included"),("n_branches","Branches"),("n_polytomies","Polytomies"),("resolution","Resolution"),("max_depth_edges","Depth in branches"),("max_root_to_tip","Maximum root-to-tip distance"),("mean_root_to_tip","Mean root-to-tip distance"),("total_length","Total length"),("mean_branch_length","Mean branch length"),("median_branch_length","Median branch length"),("min_branch_length","Shortest branch"),("max_branch_length","Longest branch"),("n_zero_lengths","Zero-length branches"),("n_missing_lengths","Missing lengths"),("sackin_index","Sackin index"),("colless_index","Colless index"),("colless_normalized","Colless index, normalized"),("cherries","Cherries")] %}
+{% if r.tree_statistics|length <= 4 %}
+<div class="scroll"><table><thead><tr><th>Statistic</th>{% for s in r.tree_statistics %}<th class="n">{{ s.name }}</th>{% endfor %}</tr></thead><tbody>
+{% for key, label in rows %}
+<tr><td>{{ label }}</td>{% for s in r.tree_statistics %}<td class="n">{{ na(s[key]) }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="scroll"><table><thead><tr><th>Tree</th>{% for key, label in rows %}<th class="n">{{ label }}</th>{% endfor %}</tr></thead><tbody>
+{% for s in r.tree_statistics %}<tr><td>{{ s.name }}</td>{% for key, label in rows %}<td class="n">{{ na(s[key]) }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+{% if not r.tree_statistics|rejectattr("root_dependent_valid")|list %}{% else %}
+<p class="note">For trees that are not rooted, depth and root-to-tip values refer to the arbitrary top node of the file and have no biological meaning. Balance indices are not reported for them.</p>
+{% endif %}
+
+<h2 id="methods">Methods</h2>
+<ul>{% for t in r.methodology %}<li>{{ t }}</li>{% endfor %}</ul>
+<h3>References</h3>
+<ul>{% for t in r.references %}<li>{{ t }}</li>{% endfor %}</ul>
+
+<h2 id="limits">Limitations</h2>
+<ul>{% for t in r.limitations %}<li>{{ t }}</li>{% endfor %}</ul>
+
+<h2 id="repro">Reproducibility</h2>
+{% if r.reproducibility.command %}<pre>{{ r.reproducibility.command }}</pre>{% endif %}
+{% set e = r.reproducibility.environment %}
+<p>Python {{ e.python }} on {{ e.platform }}. {% for k, v in e.dependencies.items() %}{{ k }} {{ v }}{{ ", " if not loop.last }}{% endfor %}.</p>
+<div class="scroll"><table><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody>
+{% for i in r.inputs %}<tr><td>{{ i.path }}</td><td><code>{{ i.sha256 or "n/a" }}</code></td></tr>{% endfor %}
+</tbody></table></div>
+<h3>Settings</h3>
+<pre>{% for k, v in c.items() %}{{ k }}: {{ v|join(", ") if v is sequence and v is not string else v }}
+{% endfor %}</pre>
+<footer>Generated by PhyloCompare {{ r.software.version }} at {{ r.generated_at }}.</footer>
+</main>
+</body>
+</html>

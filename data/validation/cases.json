@@ -1,0 +1,67 @@
+[
+  {
+    "id": "identical_rotated",
+    "why": "Same splits AB, CD and EF; only the drawing order differs.",
+    "mode": "unrooted",
+    "a": "((A,B),(C,D),(E,F));", "b": "((F,E),(B,A),(D,C));",
+    "rf": 0, "max_rf": 6, "shared": 3, "unique_a": 0, "unique_b": 0
+  },
+  {
+    "id": "one_split_changed",
+    "why": "A has {AB|CDE, DE|ABC}, B has {AC|BDE, DE|ABC}. One split is replaced, so RF = 1 + 1. Maximum 2(5-3) = 4.",
+    "mode": "unrooted",
+    "a": "((A,B),C,(D,E));", "b": "((A,C),B,(D,E));",
+    "rf": 2, "max_rf": 4, "shared": 1, "unique_a": 1, "unique_b": 1
+  },
+  {
+    "id": "completely_different",
+    "why": "A has pairs AB, CD, EF; B has pairs AC, BE, DF. Nothing is shared, so RF = 3 + 3 = 2(6-3).",
+    "mode": "unrooted",
+    "a": "((A,B),(C,D),(E,F));", "b": "((A,C),(B,E),(D,F));",
+    "rf": 6, "max_rf": 6, "shared": 0, "unique_a": 3, "unique_b": 3
+  },
+  {
+    "id": "same_unrooted_tree_unrooted_mode",
+    "why": "Both files hold the splits AB, ABC|DEF and DE. Only the root is placed elsewhere.",
+    "mode": "unrooted",
+    "a": "[&R] (((A,B),C),((D,E),F));", "b": "[&R] ((((D,E),F),(A,B)),C);",
+    "rf": 0, "max_rf": 6, "shared": 3, "unique_a": 0, "unique_b": 0
+  },
+  {
+    "id": "same_unrooted_tree_rooted_mode",
+    "why": "Clades of A: AB, ABC, DE, DEF. Clades of B: DE, DEF, AB, ABDEF. ABC and ABDEF differ. Maximum 2(6-2) = 8.",
+    "mode": "rooted",
+    "a": "[&R] (((A,B),C),((D,E),F));", "b": "[&R] ((((D,E),F),(A,B)),C);",
+    "rf": 2, "max_rf": 8, "shared": 3, "unique_a": 1, "unique_b": 1
+  },
+  {
+    "id": "polytomy",
+    "why": "A has {AB, CD, EF}; B leaves E and F unresolved and has {AB, CD}. Only EF differs. The maximum still refers to resolved trees.",
+    "mode": "unrooted",
+    "a": "((A,B),(C,D),(E,F));", "b": "((A,B),(C,D),E,F);",
+    "rf": 1, "max_rf": 6, "shared": 2, "unique_a": 1, "unique_b": 0
+  },
+  {
+    "id": "one_leaf_moved_reaches_maximum",
+    "why": "Moving L1 from one end of a caterpillar tree to the other changes every split: {L5L6, L4L5L6, L1L2} against {L1L6, L1L5L6, L2L3}. A known weakness of RF.",
+    "mode": "unrooted",
+    "a": "(L1,(L2,(L3,(L4,(L5,L6)))));", "b": "(L2,(L3,(L4,(L5,(L6,L1)))));",
+    "rf": 6, "max_rf": 6, "shared": 0, "unique_a": 3, "unique_b": 3
+  },
+  {
+    "id": "weighted",
+    "why": "Differences by split: A 1, B 0, C 0, D 0, E 2, AB 3 (absent from B), AC 1 (absent from A), DE 2. Sum 9; sum of squares 1+4+9+1+4 = 19.",
+    "mode": "unrooted",
+    "a": "((A:1,B:2):3,C:4,(D:5,E:6):7);", "b": "((A:2,C:4):1,B:2,(D:5,E:8):5);",
+    "rf": 2, "max_rf": 4, "shared": 1, "unique_a": 1, "unique_b": 1,
+    "weighted_rf": 9, "branch_score_squared": 19
+  },
+  {
+    "id": "weighted_split_root_edge",
+    "why": "B is A written with a bifurcating root inside branch DE (3 + 4 = 7). Unrooted comparison must add the two parts, so all distances are 0.",
+    "mode": "unrooted",
+    "a": "((A:1,B:2):3,C:4,(D:5,E:6):7);", "b": "(((A:1,B:2):3,C:4):3,(D:5,E:6):4);",
+    "rf": 0, "max_rf": 4, "shared": 2, "unique_a": 0, "unique_b": 0,
+    "weighted_rf": 0, "branch_score_squared": 0
+  }
+]

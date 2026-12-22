@@ -1,0 +1,10 @@
+group,terminal,length_a,length_b,difference,absolute_difference,relative_difference
+Taxon_A,True,0.1,0.1,0.0,0.0,0.0
+Taxon_B,True,0.1,0.1,0.0,0.0,0.0
+Taxon_C,True,0.15,0.1,0.04999999999999999,0.04999999999999999,0.3999999999999999
+Taxon_D,True,0.08,0.08,0.0,0.0,0.0
+Taxon_E,True,0.08,0.08,0.0,0.0,0.0
+Taxon_F,True,0.15,0.15,0.0,0.0,0.0
+"Taxon_A, Taxon_B",False,0.05,0.05,0.0,0.0,0.0
+"Taxon_D, Taxon_E",False,0.07,0.07,0.0,0.0,0.0
+"Taxon_D, Taxon_E, Taxon_F",False,0.05,0.1,-0.05,0.05,0.6666666666666666

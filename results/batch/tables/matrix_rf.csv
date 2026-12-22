@@ -1,0 +1,6 @@
+,reference,one_split_changed,taxon_moved,partly_unresolved,distant_topology
+reference,0.0,2.0,6.0,2.0,18.0
+one_split_changed,2.0,0.0,8.0,2.0,18.0
+taxon_moved,6.0,8.0,0.0,8.0,18.0
+partly_unresolved,2.0,2.0,8.0,0.0,16.0
+distant_topology,18.0,18.0,18.0,16.0,0.0

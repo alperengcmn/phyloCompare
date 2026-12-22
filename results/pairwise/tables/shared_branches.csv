@@ -1,0 +1,19 @@
+group,terminal,length_a,length_b,difference,absolute_difference,relative_difference
+"Taxon_B | Taxon_A, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.125,0.13,-0.0050000000000000044,0.0050000000000000044,0.03921568627450984
+"Taxon_C | Taxon_A, Taxon_B, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.18,0.16,0.01999999999999999,0.01999999999999999,0.11764705882352937
+"Taxon_D | Taxon_A, Taxon_B, Taxon_C, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.14,0.145,-0.004999999999999977,0.004999999999999977,0.035087719298245446
+"Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.105,0.11,-0.0050000000000000044,0.0050000000000000044,0.046511627906976785
+"Taxon_F | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.17,0.175,-0.004999999999999977,0.004999999999999977,0.02898550724637668
+"Taxon_G | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.155,0.15,0.0050000000000000044,0.0050000000000000044,0.03278688524590167
+"Taxon_H | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.21,0.215,-0.0050000000000000044,0.0050000000000000044,0.023529411764705903
+"Taxon_I | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_J, Taxon_K, Taxon_L",True,0.19,0.185,0.0050000000000000044,0.0050000000000000044,0.02666666666666669
+"Taxon_J | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_K, Taxon_L",True,0.23,0.24,-0.009999999999999981,0.009999999999999981,0.042553191489361625
+"Taxon_K | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_L",True,0.12,0.115,0.0049999999999999906,0.0049999999999999906,0.042553191489361625
+"Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K",True,0.135,0.14,-0.0050000000000000044,0.0050000000000000044,0.03636363636363639
+"Taxon_D, Taxon_E | Taxon_A, Taxon_B, Taxon_C, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",False,0.06,0.058,0.001999999999999995,0.001999999999999995,0.03389830508474568
+"Taxon_F, Taxon_G | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",False,0.045,0.047,-0.0020000000000000018,0.0020000000000000018,0.04347826086956526
+"Taxon_H, Taxon_I | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_J, Taxon_K, Taxon_L",False,0.085,0.08,0.0050000000000000044,0.0050000000000000044,0.060606060606060656
+"Taxon_K, Taxon_L | Taxon_A, Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J",False,0.095,0.09,0.0050000000000000044,0.0050000000000000044,0.054054054054054106
+"Taxon_D, Taxon_E, Taxon_F, Taxon_G | Taxon_A, Taxon_B, Taxon_C, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",False,0.03,0.033,-0.0030000000000000027,0.0030000000000000027,0.09523809523809532
+"Taxon_A, Taxon_B | Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",False,0.05,0.055,-0.0049999999999999975,0.0049999999999999975,0.09523809523809518
+"Taxon_A | Taxon_B, Taxon_C, Taxon_D, Taxon_E, Taxon_F, Taxon_G, Taxon_H, Taxon_I, Taxon_J, Taxon_K, Taxon_L",True,0.11,0.105,0.0050000000000000044,0.0050000000000000044,0.046511627906976785

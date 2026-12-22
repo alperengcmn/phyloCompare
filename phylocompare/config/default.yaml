@@ -1,0 +1,37 @@
+# PhyloCompare default configuration.
+# Copy this file, edit it and pass it with --config. Command-line options take precedence.
+
+# unrooted: compare bipartitions, ignore the root. rooted: compare clades.
+mode: unrooted
+
+# Headline metric: rf, nrf (normalized RF), wrf (weighted RF) or bsd (branch score).
+# All metrics that can be computed are always reported; if the headline metric cannot be
+# computed the program stops with exit code 7. In batch runs it also drives the clustering.
+metric: rf
+
+# strict: stop if taxon sets differ. intersection: prune copies to the shared taxa.
+taxa: strict
+
+# Taxa that define the root. Never inferred automatically.
+outgroup: []
+
+# Accept the top node as the root even if the file does not support this.
+assume_rooted: false
+
+# unavailable: no weighted metric if any length is missing. zero: treat missing as 0.
+missing_lengths: unavailable
+
+# none: use lengths as given. total: divide by the total length of each tree first.
+length_scaling: none
+
+# Report formats: any of html, markdown, json, or all.
+formats: [all]
+
+# Agglomeration method for batch runs: average, complete or single.
+linkage: average
+
+# Trees whose clusters merge at or below this normalized RF distance form one group.
+cluster_threshold: 0.5
+
+# Resolution of PNG figures in dots per inch (SVG is always written too).
+dpi: 300

@@ -1,0 +1,10 @@
+# Runtime dependencies, identical to pyproject.toml. Exact tested versions are listed in
+# requirements-lock.txt.
+biopython>=1.83
+jinja2>=3.1
+matplotlib>=3.10
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+scipy>=1.12
+typer>=0.20
